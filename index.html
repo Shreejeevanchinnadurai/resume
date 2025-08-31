@@ -4,13 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Shreejeevan Chinnadurai Portfolio</title>
-<!-- Font Awesome for icons -->
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 />
 <style>
-  /* Basic Reset */
   * {
     box-sizing: border-box;
     margin: 0;
@@ -60,9 +58,17 @@
     font-weight: 700;
     font-size: 2rem;
     color: #0a2342;
+    user-select: none;
   }
-
-  /* About section */
+  #about img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: block;
+    box-shadow: 0 4px 12px rgba(10,35,66,0.11);
+  }
   #about p {
     font-size: 1.15rem;
     margin-bottom: 1rem;
@@ -71,7 +77,6 @@
     color: #2998ff;
     font-weight: 600;
   }
-
   /* Projects */
   #projects .project-list {
     display: grid;
@@ -84,6 +89,8 @@
     box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
     padding: 1.5rem;
     transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
   }
   .project-card:hover {
     transform: translateY(-5px);
@@ -93,34 +100,59 @@
     font-weight: 700;
     margin-bottom: 0.5rem;
     color: #0a2342;
+    user-select: none;
   }
   .project-desc {
     font-size: 0.95rem;
     color: #555;
   }
-
   /* Skills */
-  #skills .skill {
+  #skills ul {
+    list-style-type: disc;
+    margin-left: 1.4rem;
+    color: #222;
+    font-size: 1.1rem;
     margin-bottom: 1rem;
+    margin-top: 0.7rem;
+    padding-left: 0;
   }
-  .skill-name {
-    font-weight: 600;
+  #skills li {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    margin-bottom: 0.4rem;
+  }
+  #skills li.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #skills li strong {
+    color: #0a2342;
+  }
+  /* Experience */
+  #experience {
+    margin: 3rem 1rem;
+  }
+  #experience .experience-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+  }
+  #experience h3 {
     margin-bottom: 0.3rem;
+    color: #0a2342;
   }
-  .skill-bar {
-    background: #ddd;
-    border-radius: 20px;
-    height: 12px;
-    overflow: hidden;
+  #experience p {
+    font-weight: 600;
+    margin-bottom: 0.8rem;
   }
-  .skill-level {
-    height: 100%;
-    width: 0;
-    background: #2998ff;
-    border-radius: 20px;
-    transition: width 1.5s ease-in-out;
+  #experience ul {
+    list-style-type: disc;
+    margin-left: 1.2rem;
+    color: #555;
   }
-
   /* Resume */
   #resume a {
     display: inline-block;
@@ -136,7 +168,6 @@
   #resume a:hover {
     background: #0a2342;
   }
-
   /* Certificates */
   #certificates .certificate-list {
     display: flex;
@@ -161,7 +192,6 @@
     margin-bottom: 0.5rem;
     color: #0a2342;
   }
-
   /* Contact */
   #contact {
     text-align: center;
@@ -177,20 +207,69 @@
   #contact a:hover {
     color: #2998ff;
   }
-
-  /* LinkedIn icon styling */
   #contact .linkedin-icon {
     font-size: 2rem;
     color: #0a66c2;
     vertical-align: middle;
   }
-
-  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
   }
-
-  /* Responsive */
+  /* Modal styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10,35,66,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+  .modal {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .modal h3 {
+    margin-top: 0;
+    color: #0a2342;
+    user-select: none;
+  }
+  .modal p {
+    margin-bottom: 1rem;
+    color: #333;
+    line-height: 1.4;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #0a2342;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .modal-close:hover {
+    background: #2998ff;
+  }
   @media (max-width: 600px) {
     #projects .project-list,
     #certificates .certificate-list {
@@ -200,87 +279,103 @@
 </style>
 </head>
 <body>
-
 <header>
   <nav>
     <a href="#about">About Me</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
     <a href="#resume">Resume</a>
     <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
-
 <main>
   <!-- About Me -->
   <section id="about">
     <h2>About Me</h2>
+    <!-- Replace with your actual photo filename -->
+    <img src="shreejeevan.jpg" alt="Shreejeevan Chinnadurai" />
     <p>Hello! I am Shreejeevan Chinnadurai, a passionate Electronics and Communication Engineering student.</p>
     <p>I specialize in <span id="typed-text"></span></p>
+    <p>
+      My academic journey started with a Diploma in Electronics and Communication Engineering, where I gained fundamental knowledge and hands-on experience in hardware and embedded systems. After excelling in my diploma, I pursued my BE degree to build expertise in advanced technologies such as IoT, full-stack web development, and PCB design. This combined educational path has given me a strong technical foundation and practical experience for delivering efficient, innovative solutions.
+    </p>
   </section>
-
   <!-- Projects -->
   <section id="projects">
     <h2>Projects</h2>
     <div class="project-list">
-      <div class="project-card">
-        <div class="project-title">Todo List and Expense Tracker</div>
+      <div class="project-card" data-project="todo-list">
+        <div class="project-title">Todo List</div>
         <div class="project-desc">
-          MERN stack application to manage daily tasks and expenses with real-time backend integration.
+          MERN stack application to manage daily tasks with real-time database and backend integration.
         </div>
       </div>
-      <div class="project-card">
+      <div class="project-card" data-project="expense-tracker">
+        <div class="project-title">Expense Tracker</div>
+        <div class="project-desc">
+          Application to track daily expenses with data visualization features.
+        </div>
+      </div>
+      <div class="project-card" data-project="rice-disease-iot">
         <div class="project-title">Rice Plant Diseases Identification in IoT</div>
         <div class="project-desc">
           IoT-based system utilizing sensors and image processing for early diagnosis of rice plant diseases.
         </div>
       </div>
-      <div class="project-card">
-        <div class="project-title">Digital Library and Hi-Tech Parking System</div>
+      <div class="project-card" data-project="digital-library">
+        <div class="project-title">Digital Library Management System</div>
         <div class="project-desc">
-          Automation projects using RFID and Arduino for contactless book and vehicle management.
+          Automated book check-in/check-out system using Arduino and RFID technology.
+        </div>
+      </div>
+      <div class="project-card" data-project="hi-tech-parking">
+        <div class="project-title">Hi-Tech Parking System</div>
+        <div class="project-desc">
+          IoT sensors and automation system for real-time vehicle parking management.
         </div>
       </div>
     </div>
   </section>
-
   <!-- Skills -->
   <section id="skills">
     <h2>Skills</h2>
-    <div class="skill">
-      <div class="skill-name">JavaScript</div>
-      <div class="skill-bar">
-        <div class="skill-level" data-level="90%"></div>
-      </div>
+    <ul>
+      <li><strong>Programming Languages:</strong> C, C++, Java</li>
+      <li><strong>Hardware and Microcontrollers:</strong> PCB Designing, Arduino Uno, Raspberry Pi, ESP32</li>
+      <li><strong>Databases:</strong> MySQL</li>
+      <li><strong>Full Stack:</strong> HTML, CSS, Bootstrap, JavaScript, React.js, Express.js, Node.js</li>
+    </ul>
+  </section>
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="experience-item">
+      <h3>MERNS Stack Developer Intern - VPS Codebuilders</h3>
+      <p><strong>Mar 2025 - Jul 2025 | Pondicherry, Tamilnadu</strong></p>
+      <ul>
+        <li>Developed full-stack features using MERN technologies.</li>
+        <li>Collaborated within a team to build scalable web applications.</li>
+        <a href="https://hrms-software-frontend.onrender.com">developed project</a>
+
+      </ul>
     </div>
-    <div class="skill">
-      <div class="skill-name">React.js</div>
-      <div class="skill-bar">
-        <div class="skill-level" data-level="85%"></div>
-      </div>
-    </div>
-    <div class="skill">
-      <div class="skill-name">Node.js / Express.js</div>
-      <div class="skill-bar">
-        <div class="skill-level" data-level="80%"></div>
-      </div>
-    </div>
-    <div class="skill">
-      <div class="skill-name">Machine Learning</div>
-      <div class="skill-bar">
-        <div class="skill-level" data-level="70%"></div>
-      </div>
+    <div class="experience-item">
+      <h3>Water Quality Measurement Intern - SSN College of Engineering</h3>
+      <p><strong>Jul 2024 - Feb 2025 | Chennai, Tamilnadu</strong></p>
+      <ul>
+        <li>Contributed to embedded systems projects related to water quality.</li>
+        <li>Assisted with data collection and analysis.</li>
+      </ul>
     </div>
   </section>
-
   <!-- Resume -->
   <section id="resume">
     <h2>Resume</h2>
     <p>Click the button below to view my resume:</p>
     <a href="Shreejeevan C_Doc (6).pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
   </section>
-
   <!-- Certificates -->
   <section id="certificates">
     <h2>Certificates</h2>
@@ -302,36 +397,43 @@
       </div>
     </div>
   </section>
-
   <!-- Contact -->
   <section id="contact">
     <h2>Contact</h2>
-    <p>Email: <a href="mailto:shreejeevan2212034@ssn.edu.in">shreejeevan2212034@ssn.edu.in</a></p>
+    <p>Email: <a href="mailto:shreejeevanchinnadurai@gmail.com">shreejeevan2212034@ssn.edu.in</a></p>
     <p>
-      <a href="https://www.linkedin.com/in/shreejeevan-chinnadurai-48368b28b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-        <i class="fab fa-linkedin linkedin-icon"></i>
+
+        <p>linkedin: <a href="https://www.linkedin.com/in/shreejeevan-chinnadurai-48368b28b/">shreejeevanchinnadurai</a></p>
+
       </a>
     </p>
   </section>
 </main>
-
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+    <h3 id="modal-title"></h3>
+    <p id="modal-description"></p>
+    <p id="modal-extra"></p>
+  </div>
+</div>
 <script>
-  // Typed text effect for skills in About Me
-  const skills = [
+  // Typed text effect for specialization in About Me
+  const skillsTyped = [
     'Web Development',
     'Wireless Communication',
     'Smart Automation',
-    'Technology Innovation',
+    'Technology Innovation'
   ];
   let typedIndex = 0;
   let charIndex = 0;
   const typedTextElem = document.getElementById('typed-text');
-
   function type() {
-    if (typedIndex >= skills.length) {
+    if (typedIndex >= skillsTyped.length) {
       typedIndex = 0;
     }
-    const fullText = skills[typedIndex];
+    const fullText = skillsTyped[typedIndex];
     if (charIndex < fullText.length) {
       typedTextElem.textContent += fullText.charAt(charIndex);
       charIndex++;
@@ -342,7 +444,7 @@
   }
   function erase() {
     if (charIndex > 0) {
-      typedTextElem.textContent = typedTextElem.textContent.slice(0, charIndex -1);
+      typedTextElem.textContent = typedTextElem.textContent.slice(0, charIndex - 1);
       charIndex--;
       setTimeout(erase, 100);
     } else {
@@ -351,36 +453,87 @@
     }
   }
   type();
-
-  // Animate skill bars when skills section is in viewport
-  function animateSkills() {
-    const skillLevels = document.querySelectorAll('.skill-level');
-    skillLevels.forEach(skill => {
-      const level = skill.getAttribute('data-level');
-      skill.style.width = level;
-    });
-  }
-  // Detect scroll near skills section
+  // Fade in certificates on scroll
   function isElementInViewport(el) {
     const rect = el.getBoundingClientRect();
-    return (
-      rect.top <= window.innerHeight &&
-      rect.bottom >= 0
-    );
+    return (rect.top <= window.innerHeight && rect.bottom >= 0);
   }
   window.addEventListener('scroll', () => {
-    const skillsSection = document.getElementById('skills');
-    if (isElementInViewport(skillsSection)) {
-      animateSkills();
-    }
-    // Fade in certificates as they come into view
     document.querySelectorAll('.certificate').forEach(cert => {
       if (isElementInViewport(cert)) {
         cert.classList.add('visible');
       }
     });
+    // Fade in skills list items
+    document.querySelectorAll('#skills ul li').forEach(skillItem => {
+      if (isElementInViewport(skillItem)) {
+        skillItem.classList.add('visible');
+      }
+    });
+  });
+  // Project details for modal popups
+  const projectDetails = {
+    "todo-list": {
+      title: "Todo List",
+      description: "Full-stack MERN application to manage daily tasks with real-time backend integration, featuring add, update, and delete capabilities with a clean responsive UI.",
+      extra: "Completed during BE studies, May 2025 - Jun 2025."
+    },
+    "expense-tracker": {
+      title: "Expense Tracker",
+      description: "Application to track daily expenses with data visualization for better budgeting and financial management.",
+      extra: "Completed during BE studies, May 2025 - Jun 2025."
+    },
+    "rice-disease-iot": {
+      title: "Rice Plant Diseases Identification in IoT",
+      description: "IoT-based system utilizing sensors and image processing for early diagnosis of rice plant diseases, alerting farmers in real-time.",
+      extra: "Completed during BE studies, Jan 2025 - Apr 2025."
+    },
+    "digital-library": {
+      title: "Digital Library Management System",
+      description: "Automated book check-in/check-out system using Arduino and RFID technology to enhance library efficiency.",
+      extra: "Completed during Diploma journey, Mar 2023 - Apr 2023."
+    },
+    "hi-tech-parking": {
+      title: "Hi-Tech Parking System",
+      description: "IoT sensors and automation system for real-time vehicle parking management providing space availability, automated entry/exit, and digital payment.",
+      extra: "Completed during Diploma journey, Mar 2023 - Apr 2023."
+    }
+  };
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDescription = document.getElementById('modal-description');
+  const modalExtra = document.getElementById('modal-extra');
+  const modalCloseBtn = document.getElementById('modal-close');
+  function openModal(projectKey) {
+    const project = projectDetails[projectKey];
+    if (!project) return;
+    modalTitle.textContent = project.title;
+    modalDescription.textContent = project.description;
+    modalExtra.textContent = project.extra;
+    modalOverlay.classList.add('active');
+    modalOverlay.setAttribute('aria-hidden', 'false');
+  }
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    modalOverlay.setAttribute('aria-hidden', 'true');
+  }
+  modalCloseBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', e => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      closeModal();
+    }
+  });
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const projectKey = card.getAttribute('data-project');
+      openModal(projectKey);
+    });
   });
 </script>
-
 </body>
 </html>
