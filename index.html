@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shreejeevan Chinnadurai Portfolio</title>
+<!-- Font Awesome for icons -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+<style>
+  /* Basic Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+  }
+  header {
+    background: #0a2342;
+    color: #fff;
+    padding: 1.5rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+  }
+  header nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+  header nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  header nav a:hover {
+    color: #2998ff;
+  }
+  main {
+    padding-top: 100px;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+  section {
+    margin: 3rem 1rem;
+  }
+  h2 {
+    border-bottom: 3px solid #2998ff;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #0a2342;
+  }
+
+  /* About section */
+  #about p {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+  #typed-text {
+    color: #2998ff;
+    font-weight: 600;
+  }
+
+  /* Projects */
+  #projects .project-list {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .project-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 0.15);
+  }
+  .project-title {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #0a2342;
+  }
+  .project-desc {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  /* Skills */
+  #skills .skill {
+    margin-bottom: 1rem;
+  }
+  .skill-name {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .skill-bar {
+    background: #ddd;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .skill-level {
+    height: 100%;
+    width: 0;
+    background: #2998ff;
+    border-radius: 20px;
+    transition: width 1.5s ease-in-out;
+  }
+
+  /* Resume */
+  #resume a {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: #2998ff;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: background 0.3s;
+  }
+  #resume a:hover {
+    background: #0a2342;
+  }
+
+  /* Certificates */
+  #certificates .certificate-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .certificate {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    flex: 1 1 280px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .certificate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .certificate-title {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #0a2342;
+  }
+
+  /* Contact */
+  #contact {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 1rem;
+  }
+  #contact a {
+    margin: 0 0.6rem;
+    color: #0a2342;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  #contact a:hover {
+    color: #2998ff;
+  }
+
+  /* LinkedIn icon styling */
+  #contact .linkedin-icon {
+    font-size: 2rem;
+    color: #0a66c2;
+    vertical-align: middle;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    #projects .project-list,
+    #certificates .certificate-list {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#about">About Me</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#resume">Resume</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- About Me -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am Shreejeevan Chinnadurai, a passionate Electronics and Communication Engineering student.</p>
+    <p>I specialize in <span id="typed-text"></span></p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-list">
+      <div class="project-card">
+        <div class="project-title">Todo List and Expense Tracker</div>
+        <div class="project-desc">
+          MERN stack application to manage daily tasks and expenses with real-time backend integration.
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Rice Plant Diseases Identification in IoT</div>
+        <div class="project-desc">
+          IoT-based system utilizing sensors and image processing for early diagnosis of rice plant diseases.
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Digital Library and Hi-Tech Parking System</div>
+        <div class="project-desc">
+          Automation projects using RFID and Arduino for contactless book and vehicle management.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill">
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar">
+        <div class="skill-level" data-level="90%"></div>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">React.js</div>
+      <div class="skill-bar">
+        <div class="skill-level" data-level="85%"></div>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Node.js / Express.js</div>
+      <div class="skill-bar">
+        <div class="skill-level" data-level="80%"></div>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Machine Learning</div>
+      <div class="skill-bar">
+        <div class="skill-level" data-level="70%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume">
+    <h2>Resume</h2>
+    <p>Click the button below to view my resume:</p>
+    <a href="Shreejeevan C_Doc (6).pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="certificate-list">
+      <div class="certificate">
+        <div class="certificate-title">TANSAM IoT Workshop</div>
+        <div>5-day intensive workshop on IoT concepts and applications</div>
+        <div>Mar 2025</div>
+      </div>
+      <div class="certificate">
+        <div class="certificate-title">ifpaa Chess Tournament Runner-up</div>
+        <div>Sona College of Engineering</div>
+        <div>Sept 2022</div>
+      </div>
+      <div class="certificate">
+        <div class="certificate-title">Nexus 24 Runner-up</div>
+        <div>Veltech College of Engineering</div>
+        <div>Mar 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:shreejeevan2212034@ssn.edu.in">shreejeevan2212034@ssn.edu.in</a></p>
+    <p>
+      <a href="https://www.linkedin.com/in/shreejeevan-chinnadurai-48368b28b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+        <i class="fab fa-linkedin linkedin-icon"></i>
+      </a>
+    </p>
+  </section>
+</main>
+
+<script>
+  // Typed text effect for skills in About Me
+  const skills = [
+    'Web Development',
+    'Wireless Communication',
+    'Smart Automation',
+    'Technology Innovation',
+  ];
+  let typedIndex = 0;
+  let charIndex = 0;
+  const typedTextElem = document.getElementById('typed-text');
+
+  function type() {
+    if (typedIndex >= skills.length) {
+      typedIndex = 0;
+    }
+    const fullText = skills[typedIndex];
+    if (charIndex < fullText.length) {
+      typedTextElem.textContent += fullText.charAt(charIndex);
+      charIndex++;
+      setTimeout(type, 150);
+    } else {
+      setTimeout(erase, 1500);
+    }
+  }
+  function erase() {
+    if (charIndex > 0) {
+      typedTextElem.textContent = typedTextElem.textContent.slice(0, charIndex -1);
+      charIndex--;
+      setTimeout(erase, 100);
+    } else {
+      typedIndex++;
+      setTimeout(type, 500);
+    }
+  }
+  type();
+
+  // Animate skill bars when skills section is in viewport
+  function animateSkills() {
+    const skillLevels = document.querySelectorAll('.skill-level');
+    skillLevels.forEach(skill => {
+      const level = skill.getAttribute('data-level');
+      skill.style.width = level;
+    });
+  }
+  // Detect scroll near skills section
+  function isElementInViewport(el) {
+    const rect = el.getBoundingClientRect();
+    return (
+      rect.top <= window.innerHeight &&
+      rect.bottom >= 0
+    );
+  }
+  window.addEventListener('scroll', () => {
+    const skillsSection = document.getElementById('skills');
+    if (isElementInViewport(skillsSection)) {
+      animateSkills();
+    }
+    // Fade in certificates as they come into view
+    document.querySelectorAll('.certificate').forEach(cert => {
+      if (isElementInViewport(cert)) {
+        cert.classList.add('visible');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
